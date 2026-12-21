@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# AI-Powered Travel Ecosystem: Frontend
 
-## Getting Started
+The web app of AI-Powered Travel Ecosystem, a full-stack travel platform where people discover tours, plan trips with an AI concierge, book and pay.
 
-First, run the development server:
+Backend: [ai-travel-ecosystem-backend](https://github.com/Mohamedzaiid/ai-travel-ecosystem-backend)
+
+## What it does
+
+- **AI travel concierge**: a chat window, also reachable from search, that helps travellers find a tour or shape a custom trip
+- **Tour discovery**: destinations, categories, filters, search suggestions and similar tours
+- **Interactive maps**: tour locations with React-Leaflet
+- **Booking**: Stripe checkout and a page with the user's own bookings
+- **Accounts**: sign up, log in, profile and a wishlist
+- **Admin dashboard**: manage tours, users, bookings and reviews, with charts for the key numbers
+- **Light and dark themes** and smooth page transitions
+
+## Built with
+
+| Area | Tools |
+| --- | --- |
+| Framework | Next.js 15 (App Router), React 19 |
+| Styling | Tailwind CSS 4, Radix UI, Motion |
+| Maps | React-Leaflet |
+| Charts | Recharts |
+| Data | Axios, Next.js route handlers in front of the backend API |
+
+## Run it locally
 
 ```bash
+git clone https://github.com/Mohamedzaiid/ai-travel-ecosystem-frontend.git
+cd ai-travel-ecosystem-frontend
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To use your own backend, create a `.env.local` file:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```env
+NEXT_PUBLIC_BACKEND_URL=http://localhost:5000
+NEXT_PUBLIC_API_URL=http://localhost:5000/api/v1
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js already uses port 3000, so set `PORT=5000` for the backend.
 
-## Learn More
+## Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/(pages)/     Pages: tours, destinations, search, account, dashboard
+app/api/         Route handlers that talk to the backend
+app/components/  UI, chat, tours, dashboard and layout components
+app/providers/   Auth, wishlist, data and theme state
+lib/             API clients, animations and helpers
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Author
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Mohamed Zaid, AI and Software Engineer
+[GitHub](https://github.com/Mohamedzaiid) · [LinkedIn](https://www.linkedin.com/in/mohamed-zaid-7b52881b3/)
